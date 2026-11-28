@@ -1,20 +1,27 @@
-# PBEM00 kernel prebuilts (android18-7.3, LOS 24.0)
+# android_device_oppo_PBEM00-kernel
 
-OPPO R17 (PBEM00 / SDM670) 7.3 内核预编译件,供 LineageOS 24.0 设备树以 prebuilt 内核方式引用。
-布局范式: [Ying-Chen/android_device_oppo_PBEM00-kernel](https://github.com/Ying-Chen/android_device_oppo_PBEM00-kernel)
+OPPO R17 (PBEM00 / SDM670) 的 7.3 内核预编译件,供 LineageOS 24.0 设备树直接引用,编译 ROM 时无需再构建内核。
 
-## 当前内容
+## 内容
 
-| 文件 | md5 | 出处 |
+| 文件 | 说明 | md5 |
 |---|---|---|
-| `Image.gz` | `19bb26c6` | 73_D29_owninit.img (3241897d) 解剖提取 @0x1000,压缩 28.4MB / 解压 69.7MB,ARM64 魔数校验通过 |
-| `dtbs/soc.dtb` | `62b1d23f` | 同上 @0x1b125b8,362KB,U2 DT-fstab 手术版(erofs fstab 内嵌,LOS24 引导腿实刷件) |
+| `Image.gz` | 内核镜像(gzip 压缩,解压约 70MB) | `19bb26c6` |
+| `dtbs/soc.dtb` | SoC 设备树 blob(含 first-stage fstab) | `62b1d23f` |
 
-注:Image.gz md5 19bb26c6 与 D28/D29 内核构建记录一致,解剖件与构建直产物字节级相同。
+两个文件均取自在 PBEM00 实机上完成启动验证的 7.3 内核 boot 镜像。
 
-## 待回填
+## 引用方式
 
-- `dtbo.img` / `recovery_dtbo.img`:待下次内核构建产物
-- `kernel-headers/`:待 `make headers_install` 生成
+设备树 BoardConfig.mk 中指向本仓路径即可,例如:
 
-内核源码: [android-linux-7.3-kernel-sdm670](https://github.com/PBEM00-ACK-7-3-project/android-linux-7.3-kernel-sdm670) (android18-7.3)
+```make
+TARGET_PREBUILT_KERNEL := device/oppo/PBEM00-kernel/Image.gz
+```
+
+## 待补内容
+
+- `dtbo.img` / `recovery_dtbo.img`
+- `kernel-headers/`(由 `make headers_install` 生成)
+
+内核源码:[android-linux-7.3-kernel-sdm670](https://github.com/PBEM00-ACK-7-3-project/android-linux-7.3-kernel-sdm670)(分支 android18-7.3)
